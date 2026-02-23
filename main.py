@@ -1,0 +1,58 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+sns.set(style="whitegrid")
+df = pd.read_csv("Telco_Customer_Churn_Dataset  (3).csv")
+print(df.head())
+print(df.columns)
+churn_rate = df['Churn'].value_counts(normalize=True) * 100
+print("Churn Rate (%):")
+print(churn_rate)
+sns.countplot(x='Churn', data=df)
+plt.title("Overall Churn Distribution")
+plt.xlabel("Churn")
+plt.ylabel("Customer Count")
+plt.show()
+sns.countplot(x='gender', hue='Churn', data=df)
+plt.title("Churn by Gender")
+plt.xlabel("Gender")
+plt.ylabel("Count")
+plt.show()
+sns.countplot(x='Partner', hue='Churn', data=df)
+plt.title("Churn by Partner Status")
+plt.xlabel("Partner")
+plt.ylabel("Count")
+plt.show()
+sns.countplot(x='Dependents', hue='Churn', data=df)
+plt.title("Churn by Dependents")
+plt.xlabel("Dependents")
+plt.ylabel("Count")
+plt.show()
+plt.figure(figsize=(8,5))
+sns.histplot(df['tenure'], bins=30, kde=True)
+plt.title("Tenure Distribution")
+plt.xlabel("Tenure (Months)")
+plt.ylabel("Frequency")
+plt.show()
+plt.figure(figsize=(8,5))
+sns.boxplot(x='Churn', y='tenure', data=df)
+plt.title("Tenure vs Churn")
+plt.xlabel("Churn")
+plt.ylabel("Tenure")
+plt.show()
+sns.countplot(x='Contract', hue='Churn', data=df)
+plt.title("Churn by Contract Type")
+plt.xticks(rotation=15)
+plt.show()
+sns.countplot(x='PaymentMethod', hue='Churn', data=df)
+plt.title("Churn by Payment Method")
+plt.xticks(rotation=30)
+plt.show()
+contract_churn = pd.crosstab(
+    df['Contract'],
+    df['Churn'],
+    normalize='index'
+) * 100
+
+print("Churn Percentage by Contract Type:")
+print(contract_churn)
